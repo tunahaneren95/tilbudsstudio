@@ -295,6 +295,17 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  try{render()}catch(e){}
 })();
 
+/* 5G Internet: kampagneprisen gælder i bindingsperioden – herefter listepris (279,-) */
+(function(){
+ const marker=()=>{try{plans.forEach(p=>{if(p.cat==='net')p.exp=true})}catch(e){}};
+ const r=render;render=function(){marker();return r.apply(this,arguments)};
+ const mo=model;model=function(){marker();const m=mo.apply(this,arguments);
+  /* ingen "herefter" når prisen er den samme bagefter */
+  m.groups.forEach(g=>g.lines.forEach(l=>{l.price=l.price.replace(/^(\S+) kr\.\/md\.( pr\. stk\.)? i (\d+) måneder – herefter \1 kr\.\/md\.$/,'$1 kr./md.$2 i $3 måneder')}));
+  return m};
+ marker();try{render()}catch(e){}
+})();
+
 /* 🇬🇧 Mailen på engelsk (sprog.js) */
 document.head.appendChild(Object.assign(document.createElement('script'),{src:'sprog.js?v='+Math.floor(Date.now()/6e4)}));
 
