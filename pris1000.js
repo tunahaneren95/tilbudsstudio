@@ -2,7 +2,7 @@
    12 mdr. op til 40 kr., 24 og 36 mdr. op til 50 kr. */
 (function(){
  const FID='c1000-fuld',RAB=b=>+b>=24?50:+b===12?40:0;
- const base=()=>plans.find(p=>!p.fuld&&p.cat==='mobil'&&/^corporate 1000 gb$/i.test(p.name));
+ const base=()=>plans.find(p=>!p.fuld&&p.cat==='mobil'&&/^corp(orate)?\.?\s*1000\s*gb$/i.test(String(p.name).trim()));
  function sikr(){
   plans=plans.filter(p=>!p.fuld);const b=base();if(!b)return;
   plans.push({id:FID,cat:'mobil',name:b.name,list:+b.list,exp:true,fuld:true,
@@ -16,6 +16,7 @@
  const c=card;card=function(p){if(p.fuld)return '';let h=c.apply(this,arguments);const b=base();
   if(b&&p.id===b.id){const n=linesOf(FID).reduce((a,l)=>a+qty(l),0);if(n){const q=linesOf(p.id).reduce((a,l)=>a+qty(l),0)+n;
    h=h.replace('class="pc','class="pc on').replace(/<span class="pc-badge">\d+<\/span>/,'').replace(/(<span class="cat">[^<]*<\/span>)/,`$1<span class="pc-badge">${q}</span>`)}}
+  if(b&&p.id===b.id)h=h.replace(/(<div class="pc-price">)/,'<div style="font-size:11px;font-weight:700;color:#FFD24A;margin:2px 0">Kampagne 179,- eller fuld pris med rabat</div>$1');
   return h};
  document.head.insertAdjacentHTML('beforeend',`<style>
  .ol .c1k button{white-space:nowrap}.ol .c1k button small{opacity:.75;font-weight:600;margin-left:4px}
