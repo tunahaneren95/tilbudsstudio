@@ -51,3 +51,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  try{renderMail()}catch(e){}
 })();
 
+
+/* Corporate 1000 GB: kampagne eller fuld pris (pris1000.js) */
+document.head.appendChild(Object.assign(document.createElement('script'),{src:'pris1000.js?v='+Math.floor(Date.now()/6e4)}));
